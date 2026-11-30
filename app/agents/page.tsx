@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import AuthGate from '@/components/auth/AuthGate'
 import DeploymentLinks from '@/components/DeploymentLinks'
+import PersonalLibraryReader from '@/components/PersonalLibraryReader'
 import { useAuth } from '@/lib/auth-context'
 import { createClient } from '@/lib/supabase'
 import type { Database } from '@/lib/database.types'
@@ -102,7 +103,7 @@ function AgentsBoard({ userId }: { userId: string }) {
 
   const projects = (board?.projects ?? []).map(project => ({ ...project, ...projectDetails(project.notes) }))
   const unassignedCount = projects.filter(project => project.agent === 'unassigned').length
-  const active = selected ?? (unassignedCount ? 'unassigned' : projects[0]?.agent ?? 'hermes')
+  const active = selected ?? 'hermes'
   const visible = projects.filter(project => project.agent === active)
   const agent = agents.find(item => item.id === active)
 
@@ -191,6 +192,7 @@ function AgentsBoard({ userId }: { userId: string }) {
           </ul>
         )}
       </section>
+      {active !== 'unassigned' && <PersonalLibraryReader agent={active} />}
       <DeploymentLinks showQuickLinks />
     </main>
   )

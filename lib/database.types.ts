@@ -9,6 +9,18 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
+      agent_library_documents: {
+        Row: { slug: string; family: string; title: string; source: string; revision: string; content: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      agent_library_suggestions: {
+        Row: { id: string; slug: string; base_revision: string; body: string; user_id: string; created_at: string }
+        Insert: { slug: string; base_revision: string; body: string; user_id?: string }
+        Update: { body?: string }
+        Relationships: []
+      }
       todos: {
         Row: {
           id: string
@@ -361,7 +373,7 @@ export interface Database {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      can_read_agent_library: { Args: Record<string, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
